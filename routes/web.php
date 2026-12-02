@@ -8,7 +8,9 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\MailController;
+use App\Http\Controllers\MidtransController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ReceiptController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -43,14 +45,29 @@ Route::middleware(['auth'])->group(function () {
 
     // Dashboard Kasir
     Route::middleware(['role:kasir'])->group(function () {
-        Route::get('/kasir', [KasirController::class, 'dashboard'])
+        Route::get('/kasir', [KasirController::class, 'index'])
             ->name('kasir.index');
         Route::get('/kasir/dashboard', [KasirController::class, 'dashboard'])
             ->name('kasir.dashboard');
         Route::post('/kasir/transaksi', [KasirController::class, 'store'])
             ->name('kasir.transaksi.store');
+        Route::get('/kasir/transaksi/ditahan/{order}', [KasirController::class, 'showHeld'])
+            ->name('kasir.transaksi.held.show');
+        Route::get('/kasir/transaksi/{order}/struk', [ReceiptController::class, 'show'])
+            ->name('kasir.transaksi.receipt');
+        Route::post('/kasir/transaksi/{order}/cetak-ulang', [ReceiptController::class, 'reprint'])
+            ->name('kasir.transaksi.print');
+        Route::post('/kasir/midtrans/checkout', [MidtransController::class, 'checkout'])
+            ->name('kasir.midtrans.checkout');
+        Route::get('/kasir/midtrans/{order}/status', [MidtransController::class, 'status'])
+            ->name('kasir.midtrans.status');
     });
 
 });
+
+Route::post('/midtrans/notification', [MidtransController::class, 'notification'])
+    ->name('midtrans.notification');
+
+Route::get('/print-receipt', [ReceiptController::class, 'print']);
 
 require __DIR__.'/auth.php';

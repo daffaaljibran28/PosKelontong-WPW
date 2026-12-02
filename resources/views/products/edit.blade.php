@@ -120,6 +120,15 @@
 
                     </div>
 
+                    <div class="form-group">
+                        <label for="barcode">Barcode (opsional)</label>
+                        <input type="text"
+                               name="barcode"
+                               id="barcode"
+                               class="form-control"
+                               value="{{ old('barcode', $product->barcode) }}">
+                    </div>
+
                     <!-- Harga -->
                     <div class="form-group">
 

@@ -52,6 +52,11 @@
                 </div>
 
                 <div class="row mb-3">
+                    <div class="col-md-3 font-weight-bold">Barcode</div>
+                    <div class="col-md-9">{{ $product->barcode ?: '—' }}</div>
+                </div>
+
+                <div class="row mb-3">
                     <div class="col-md-3 font-weight-bold">
                         SKU
                     </div>

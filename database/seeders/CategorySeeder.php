@@ -13,15 +13,16 @@ class CategorySeeder extends Seeder
         $categories = [
             'Makanan',
             'Minuman',
+            'Barang',
             'Kebutuhan Rumah Tangga',
             'Obat-obatan',
         ];
 
         foreach ($categories as $cat) {
-            Category::create([
-                'name' => $cat,
-                'slug' => Str::slug($cat)
-            ]);
+            Category::firstOrCreate(
+                ['slug' => Str::slug($cat)],
+                ['name' => $cat],
+            );
         }
     }
 }

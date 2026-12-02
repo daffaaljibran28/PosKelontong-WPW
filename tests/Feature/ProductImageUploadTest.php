@@ -25,6 +25,7 @@ class ProductImageUploadTest extends TestCase
             'category_id' => $category->id,
             'name' => 'Air Mineral',
             'sku' => 'AIR-001',
+            'barcode' => '899123456001',
             'price' => 5000,
             'stock' => 10,
             'image' => UploadedFile::fake()->image('air-mineral.jpg'),
@@ -34,6 +35,7 @@ class ProductImageUploadTest extends TestCase
 
         $product = Product::where('sku', 'AIR-001')->firstOrFail();
         $this->assertNotEmpty($product->image);
+        $this->assertSame('899123456001', $product->barcode);
         Storage::disk('public')->assertExists($product->image);
     }
 
@@ -44,6 +46,7 @@ class ProductImageUploadTest extends TestCase
         $response->assertOk();
         $response->assertSee('enctype="multipart/form-data"', false);
         $response->assertSee('name="image"', false);
+        $response->assertSee('name="barcode"', false);
     }
 
     public function test_standalone_image_upload_is_stored_on_the_public_disk(): void

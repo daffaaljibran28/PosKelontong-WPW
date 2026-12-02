@@ -64,3 +64,11 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Printer Struk POS
+
+Pembayaran kasir yang berhasil akan membuat struk dari backend. Mode default `RECEIPT_DRIVER=pdf` menyimpan PDF di `storage/app/receipts` dan membuka PDF tersebut dari halaman kasir. Tidak ada pemanggilan cetak dari JavaScript browser.
+
+Untuk menguji output ESC/POS tanpa printer fisik, atur `RECEIPT_DRIVER=file`; output printer disimpan sebagai file `.bin` di direktori struk. Untuk printer Windows, atur `RECEIPT_DRIVER=windows` dan `RECEIPT_PRINTER_NAME` sesuai nama printer yang terpasang di komputer yang menjalankan PHP. Sesudah mengubah `.env`, jalankan `php artisan config:clear`.
+
+Jalankan aplikasi dengan `php artisan serve`, login sebagai kasir, lalu buka `/kasir`. Struk dicetak setelah transaksi selesai; bila printer gagal, transaksi tetap tersimpan dan tombol **Cetak ulang struk** tersedia. Jalankan migrasi terlebih dahulu dengan `php artisan migrate` jika database belum diperbarui.

@@ -50,6 +50,7 @@
                                 <th>No</th>
                                 <th>Nama Produk</th>
                                 <th>SKU</th>
+                                <th>Barcode</th>
                                 <th>Harga</th>
                                 <th>Stok</th>
                                 <th>Aksi</th>
@@ -72,6 +73,8 @@
                                     <td>
                                         {{ $product->sku }}
                                     </td>
+
+                                    <td>{{ $product->barcode ?: '—' }}</td>
 
                                     <td>
                                         Rp {{ number_format($product->price, 0, ',', '.') }}
